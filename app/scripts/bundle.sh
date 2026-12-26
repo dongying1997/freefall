@@ -118,6 +118,9 @@ make_app() {
     # The benchmark's model picks (best overall, best value, best local per
     # provider), read by the app for its defaults and the Models page.
     cp ../src/freefall/model_picks.json "$app/Contents/Resources/model_picks.json"
+    # The Chinese interface. This is the bundle's only localisation, so
+    # macOS picks it on every system language.
+    cp -R Resources/zh-Hans.lproj "$app/Contents/Resources/"
   fi
   printf 'APPL????' > "$app/Contents/PkgInfo"
   if [ -n "$SIGN_ID" ]; then

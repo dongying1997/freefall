@@ -66,13 +66,11 @@ public enum InputReadiness {
         public let full: String
     }
 
-    static let settings = "System Settings > Privacy & Security"
+    static let settings = L10n.text("System Settings > Privacy & Security")
 
     public static func screenRecording() -> Problem {
-        Problem(id: "screen-recording", short: "Allow Screen Recording for Freefall",
-                full: "Freefall cannot see the screen: Screen Recording is off for Freefall. Open \(settings) > "
-                    + "Screen & System Audio Recording, turn on Freefall (not your terminal), then quit and reopen Freefall. "
-                    + "If it is already on, remove Freefall with - and add this copy with +.")
+        Problem(id: "screen-recording", short: L10n.text("Allow Screen Recording for Freefall"),
+                full: L10n.format("Freefall cannot see the screen: Screen Recording is off for Freefall. Open %@ > Screen & System Audio Recording, turn on Freefall (not your terminal), then quit and reopen Freefall. If it is already on, remove Freefall with - and add this copy with +.", settings))
     }
 
     /// Settings note for a switch that is on in System Settings but does not
@@ -82,12 +80,11 @@ public enum InputReadiness {
     /// on macOS 27.0 to 27.2 (public #1582, #1595).
     public static func staleGrantNote(_ p: Permissions, page: String = ControlPermission.page()) -> String? {
         var off: [String] = []
-        if !p.screenRecordingWorks { off.append("Screen Recording") }
+        if !p.screenRecordingWorks { off.append(L10n.text("Screen Recording")) }
         if !p.accessibility { off.append(page) }
         guard !off.isEmpty else { return nil }
-        return "Already on for Freefall in System Settings? macOS can keep the entry of an older copy after an "
-            + "update or a rebuild. In \(off.joined(separator: " and ")), select Freefall, remove it with -, "
-            + "add this copy with +, then quit and reopen Freefall."
+        return L10n.format("Already on for Freefall in System Settings? macOS can keep the entry of an older copy after an update or a rebuild. In %@, select Freefall, remove it with -, add this copy with +, then quit and reopen Freefall.",
+                           off.joined(separator: L10n.text(" and ")))
     }
 
     /// `page` is where the switch is: on macOS 27.0 to 27.2 the permission is
@@ -96,11 +93,8 @@ public enum InputReadiness {
     public static func accessibility(controlName: String = ControlPermission.name(),
                                      page: String = ControlPermission.page()) -> Problem {
         Problem(id: "accessibility",
-                short: controlName == "Accessibility" ? "Allow Accessibility for Freefall" : "Allow Freefall in Protection Override",
-                full: "Freefall cannot read or use other apps: \(controlName) is off for Freefall, so no screen is sent "
-                    + "and nothing is clicked or typed. Open \(settings) > \(page), turn on Freefall "
-                    + "(not your terminal). If it is already on, turn it off and on again, or remove Freefall with - "
-                    + "and add this copy with +.")
+                short: controlName == L10n.text("Accessibility") ? L10n.text("Allow Accessibility for Freefall") : L10n.text("Allow Freefall in Protection Override"),
+                full: L10n.format("Freefall cannot read or use other apps: %@ is off for Freefall, so no screen is sent and nothing is clicked or typed. Open %@ > %@, turn on Freefall (not your terminal). If it is already on, turn it off and on again, or remove Freefall with - and add this copy with +.", controlName, settings, page))
     }
 
     public static func microphone(_ state: Microphone) -> Problem? {
@@ -108,13 +102,11 @@ public enum InputReadiness {
         case .allowed, .notAsked:
             return nil  // not asked yet: starting the mic asks macOS
         case .denied:
-            return Problem(id: "microphone", short: "Allow the microphone for Freefall",
-                           full: "Freefall cannot hear you: the microphone is off for Freefall. Open \(settings) > "
-                               + "Microphone and turn on Freefall, or type your request instead.")
+            return Problem(id: "microphone", short: L10n.text("Allow the microphone for Freefall"),
+                           full: L10n.format("Freefall cannot hear you: the microphone is off for Freefall. Open %@ > Microphone and turn on Freefall, or type your request instead.", settings))
         case .restricted:
-            return Problem(id: "microphone", short: "The microphone is blocked here",
-                           full: "Freefall cannot hear you: the microphone is restricted on this Mac (by a profile "
-                               + "or Screen Time). Type your request instead.")
+            return Problem(id: "microphone", short: L10n.text("The microphone is blocked here"),
+                           full: L10n.text("Freefall cannot hear you: the microphone is restricted on this Mac (by a profile or Screen Time). Type your request instead."))
         }
     }
 
@@ -122,14 +114,13 @@ public enum InputReadiness {
     /// a listen-only input tap; macOS gives it no events without Input
     /// Monitoring, so they refuse to start (public #2862, #2379).
     public static func inputMonitoring() -> Problem {
-        Problem(id: "input-monitoring", short: "Allow Input Monitoring for Drive",
-                full: driveNeedsInputMonitoring + ": Freefall must notice when you touch the mouse or keyboard, to stop "
-                    + "at once. Open \(settings) > Input Monitoring, turn on Freefall (not your terminal), then quit and "
-                    + "reopen Freefall. Background mode works without it.")
+        Problem(id: "input-monitoring", short: L10n.text("Allow Input Monitoring for Drive"),
+                full: L10n.format("%@: Freefall must notice when you touch the mouse or keyboard, to stop at once. Open %@ > Input Monitoring, turn on Freefall (not your terminal), then quit and reopen Freefall. Background mode works without it.",
+                                  driveNeedsInputMonitoring, settings))
     }
 
     /// The reason a Drive session gives when its input tap cannot start.
-    public static let driveNeedsInputMonitoring = "Drive requires Input Monitoring"
+    public static let driveNeedsInputMonitoring = L10n.text("Drive requires Input Monitoring")
 
     /// Every problem for this input, most basic first. Screen Recording and
     /// Accessibility matter in every mode: without Accessibility, frames are

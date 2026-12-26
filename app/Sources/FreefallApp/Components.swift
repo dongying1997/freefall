@@ -20,7 +20,7 @@ struct Keycap: View {
     let text: String
     var lit = false
     var body: some View {
-        Text(text)
+        Text(L10n.text(text))
             .font(T.mono)
             .foregroundStyle(P.ink2)
             .padding(.horizontal, 6)
@@ -53,7 +53,7 @@ struct ModeSegments: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help(disabled ? "Turn on Allow Drive mode in Settings first" : m.note)
+                .help(L10n.text(disabled ? "Turn on Allow Drive mode in Settings first" : m.note))
                 .accessibilityLabel(m.title)
                 .accessibilityAddTraits(mode == m ? .isSelected : [])
             }
@@ -67,18 +67,18 @@ struct ModeSegments: View {
 extension InputMode {
     var title: String {
         switch self {
-        case .dryRun: return "Dry-run"
-        case .background: return "Background"
-        case .drive: return "Drive"
-        case .guide: return "Guide"
+        case .dryRun: return L10n.text("Dry-run")
+        case .background: return L10n.text("Background")
+        case .drive: return L10n.text("Drive")
+        case .guide: return L10n.text("Guide")
         }
     }
     var note: String {
         switch self {
-        case .dryRun: return "Shows what it would do. Nothing is clicked."
-        case .background: return "Acts in your apps while you keep working. Your pointer stays put."
-        case .drive: return "Uses your real mouse and keyboard. Move to take over."
-        case .guide: return "Explains, points and draws. You do the clicking; it never acts."
+        case .dryRun: return L10n.text("Shows what it would do. Nothing is clicked.")
+        case .background: return L10n.text("Acts in your apps while you keep working. Your pointer stays put.")
+        case .drive: return L10n.text("Uses your real mouse and keyboard. Move to take over.")
+        case .guide: return L10n.text("Explains, points and draws. You do the clicking; it never acts.")
         }
     }
 }
@@ -116,7 +116,7 @@ struct SectionHeader: View {
     var trailing: AnyView? = nil
     var body: some View {
         HStack {
-            Text(text).font(T.caption).foregroundStyle(P.ink3)
+            Text(L10n.text(text)).font(T.caption).foregroundStyle(P.ink3)
             Spacer()
             trailing
         }
@@ -181,13 +181,13 @@ struct CanopySwitch: ToggleStyle {
 
 struct FormHeader: View {
     let text: String
-    init(_ text: String) { self.text = text }
+    init(_ text: String) { self.text = L10n.text(text) }
     var body: some View { Text(text).font(T.caption).foregroundStyle(P.ink3) }
 }
 
 func formatDuration(_ s: Double) -> String {
-    if s < 10 { return String(format: "%.1f s", s) }
-    if s < 60 { return String(format: "%.0f s", s) }
-    if s < 3600 { return String(format: "%.0f min", s / 60) }
-    return String(format: "%.0f h", s / 3600)
+    if s < 10 { return L10n.format("%.1f s", s) }
+    if s < 60 { return L10n.format("%.0f s", s) }
+    if s < 3600 { return L10n.format("%.0f min", s / 60) }
+    return L10n.format("%.0f h", s / 3600)
 }

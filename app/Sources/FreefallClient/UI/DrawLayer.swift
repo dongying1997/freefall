@@ -383,7 +383,7 @@ struct CardButton: View {
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: symbol).font(.system(size: 10, weight: .bold))
-            if let title { Text(title).font(Theme.Typography.caption) }
+            if let title { Text(L10n.text(title)).font(Theme.Typography.caption) }
         }
         .foregroundStyle(Theme.Palette.ink2)
         .padding(.horizontal, title == nil ? 6 : 8)
@@ -392,9 +392,9 @@ struct CardButton: View {
         .contentShape(Capsule())
         .onHover { hover = $0 }
         .onTapGesture(perform: action)
-        .help(help)
+        .help(L10n.text(help))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(help)
+        .accessibilityLabel(L10n.text(help))
         .accessibilityAddTraits(.isButton)
         .accessibilityAction(.default, action)
     }
@@ -417,7 +417,7 @@ struct NoteCard: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Freefall note: \(text)")
+        .accessibilityLabel(L10n.format("Freefall note: %@", text))
         .padding(.horizontal, 14)
         .padding(.vertical, 11)
         .overlay(alignment: .leading) {
@@ -443,12 +443,12 @@ struct AnswerCard: View {
                 Text("Freefall").font(Theme.Typography.caption).foregroundStyle(Theme.Palette.ink2)
                 Spacer()
                 // Plain SwiftUI taps (no AppKit buttons): the same in the panel and in offscreen renders.
-                CardButton(title: copied ? "Copied" : "Copy", symbol: copied ? "checkmark" : "doc.on.doc", help: "Copy the answer") {
+                CardButton(title: L10n.text(copied ? "Copied" : "Copy"), symbol: copied ? "checkmark" : "doc.on.doc", help: L10n.text("Copy the answer")) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(AnswerBlock.plain(text), forType: .string)
                     copied = true
                 }
-                CardButton(title: nil, symbol: "xmark", help: "Dismiss the answer (Esc)", action: onClose)
+                CardButton(title: nil, symbol: "xmark", help: L10n.text("Dismiss the answer (Esc)"), action: onClose)
             }
             .padding(.horizontal, 14)
             .padding(.top, 10)

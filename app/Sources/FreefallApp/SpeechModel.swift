@@ -40,7 +40,7 @@ final class SpeechModels: ObservableObject {
         } end: { [weak self] ok in
             // The command's explicit unavailable response has its own instructions.
             guard !ok, self?.available == true else { return }
-            self?.statusError = "The brain could not check models on this Mac."
+            self?.statusError = L10n.text("The brain could not check models on this Mac.")
         }
     }
 
@@ -134,7 +134,7 @@ struct SpeechRecognitionSection: View {
             Picker("Understand speech with", selection: $state.speechModel) {
                 Text("Cloud").tag("")
                 ForEach(LocalSpeechModel.all.filter { models.state($0.id) == .ready || $0.id == state.speechModel }) {
-                    Text($0.name + " (on this Mac)").tag($0.id)
+                    Text(L10n.format("%@ (on this Mac)", $0.name)).tag($0.id)
                 }
             }
             Text(note).font(T.callout).foregroundStyle(P.ink2)
@@ -147,7 +147,7 @@ struct SpeechRecognitionSection: View {
                         .font(T.callout).foregroundStyle(P.ink2)
                 }
                 if let error = models.statusError {
-                    Text(error).font(T.callout).foregroundStyle(.red)
+                    Text(L10n.text(error)).font(T.callout).foregroundStyle(.red)
                     Button("Retry model check") { models.refresh() }
                 }
                 ForEach(LocalSpeechModel.all) { row($0) }
@@ -172,7 +172,7 @@ struct SpeechRecognitionSection: View {
                         .disabled(models.working != nil || models.needsRuntime)
                 case .downloading(let p):
                     ProgressView(value: p).frame(width: 110)
-                    Text("\(Int(p * 100)) %").font(T.mono.monospacedDigit()).foregroundStyle(P.ink2)
+                    Text(L10n.format("%d %%", Int(p * 100))).font(T.mono.monospacedDigit()).foregroundStyle(P.ink2)
                     Button("Cancel") { models.cancel() }
                 case .ready:
                     if state.speechModel == m.id { Text("In use").font(T.caption).foregroundStyle(P.landed) }
@@ -185,14 +185,14 @@ struct SpeechRecognitionSection: View {
                 }
             }
             Text(m.note).font(T.callout).foregroundStyle(P.ink2)
-            if case .failed(let why) = models.state(m.id) { Text(why).font(T.callout).foregroundStyle(.red) }
-            if let why = models.removalErrors[m.id] { Text(why).font(T.callout).foregroundStyle(.red) }
+            if case .failed(let why) = models.state(m.id) { Text(L10n.text(why)).font(T.callout).foregroundStyle(.red) }
+            if let why = models.removalErrors[m.id] { Text(L10n.text(why)).font(T.callout).foregroundStyle(.red) }
         }
     }
 
     var note: String {
         state.speechModel.isEmpty
-            ? "Your voice goes to a cloud service. Download a model below (from Hugging Face) to transcribe on this Mac instead, with no key."
-            : "Used for the talk keys. Your voice stays on this Mac; the text of what you say still goes to your model. Live mode stays off while a model here is in use, because it streams your voice to its model."
+            ? L10n.text("Your voice goes to a cloud service. Download a model below (from Hugging Face) to transcribe on this Mac instead, with no key.")
+            : L10n.text("Used for the talk keys. Your voice stays on this Mac; the text of what you say still goes to your model. Live mode stays off while a model here is in use, because it streams your voice to its model.")
     }
 }
